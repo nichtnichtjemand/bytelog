@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "A lightweight logging library."
 readme = "README.md"
 authors = [
-    { name = "Alexander Zollner"}
+    { name = "nichtnichtjemand"}
 ]
 requires-python = ">=3.14"
 dependencies = []
