@@ -7,3 +7,6 @@ class LogRecord:
         self.loglevel = loglevel
         self.message = message
         self.timestamp = datetime.now()
+
+    def get(self) -> list[str | datetime]:
+        return [self.name, self.loglevel, self.message, self.timestamp]
