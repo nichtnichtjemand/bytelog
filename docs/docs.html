@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bytelog | Documentation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">Bytelog</a>
+        <div class="nav-links">
+            <a href="install.html">How to install</a>
+            <a href="docs.html">Documentation</a>
+            <a href="https://github.com/nichtnichtjemand/bytelog" class="btn btn-sm">Source Code</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1>Documentation</h1>
+        </section>
+
+        <section class="examples">
+            <h3>Examples</h3>
+
+            <h4>Create a logger</h4>
+
+            <pre><code class="code-box">import bytelog as bl<br>logger = bl.Logger("My logger", "INFO")<br>if True == False:<br>    logger.error("An error occurred!")</code></pre>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Bytelog</p>
+        <p>Made with ❤️ by nichtnichtjemand</p>
+    </footer>
+</body>
+
+</html>
