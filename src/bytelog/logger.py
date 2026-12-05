@@ -38,7 +38,7 @@ class Logger:
     def _write_in_file(self, log: records.LogRecord):
         path = config.cwd / config.get_key("logging-file-path")
         with open(file=path, mode="a", encoding="utf-8") as file:
-            file.write(formatter.format_log(log))
+            file.write(f"{formatter.format_log(log, use_colors=False)}\n")
 
     def set_config_file(
         self, path: str | Path | None = None, filename: str | Path | None = None
