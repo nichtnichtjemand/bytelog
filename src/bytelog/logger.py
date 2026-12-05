@@ -1,5 +1,4 @@
-import formatter
-import records
+from . import formatter, records
 
 
 class Logger:

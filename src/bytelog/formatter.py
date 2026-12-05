@@ -1,4 +1,4 @@
-import records
+from . import records
 
 
 def format_log(record: records.LogRecord):
