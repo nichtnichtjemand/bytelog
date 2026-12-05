@@ -21,19 +21,19 @@ class Logger:
         config.set_key("write-file", log_to_file)
 
     def debug(self, message: str):
-        log = records.LogRecord("log", "DEBUG", message)
+        log = records.LogRecord(self.name, "DEBUG", message)
         self._log(log)
 
     def info(self, message: str):
-        log = records.LogRecord("log", "INFO", message)
+        log = records.LogRecord(self.name, "INFO", message)
         self._log(log)
 
     def warning(self, message: str):
-        log = records.LogRecord("log", "WARNING", message)
+        log = records.LogRecord(self.name, "WARNING", message)
         self._log(log)
 
     def error(self, message: str):
-        log = records.LogRecord("log", "ERROR", message)
+        log = records.LogRecord(self.name, "ERROR", message)
         self._log(log)
 
     def _log(self, log: records.LogRecord):
