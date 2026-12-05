@@ -1,7 +1,10 @@
 import bytelog
 
 logger = bytelog.Logger(
-    "testlogger", config_file_name="testconfig.toml", log_to_file=True
+    "testlogger",
+    config_file_name="testconfig.toml",
+    log_to_file=True,
+    theme="highcontrast",
 )
 
 logger.debug("This is a debug log")

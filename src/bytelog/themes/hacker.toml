@@ -1,0 +1,15 @@
+[theme]
+name = "hacker"
+description = "Monochromatic green terminal aesthetic."
+
+[colors]
+INFO = "\u001b[32m"
+DEBUG = "\u001b[2;32m"
+ERROR = "\u001b[7;91m"
+WARNING = "\u001b[92m"
+TIME = "\u001b[90m"
+NEUTRAL = "\u001b[32m"
+MESSAGE = "\u001b[92m"
+
+[format]
+template = "{timestamp} | {level} | {message}"

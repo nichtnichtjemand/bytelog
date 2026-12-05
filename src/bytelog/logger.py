@@ -14,9 +14,11 @@ class Logger:
         config_path: str | Path = config.cwd,
         config_file_name: str | Path = "pyproject.toml",
         log_to_file: bool = False,
+        theme: str = "main",
     ):
         self.name = name
         self.loglevel = loglevel
+        self.theme = theme
         config.set_path(config_path, config_file_name)
         config.set_key("write-file", log_to_file)
 
@@ -40,7 +42,7 @@ class Logger:
         loglevel = loglevels[self.loglevel]
         if loglevels[log.loglevel] < loglevel:
             return
-        print(formatter.format_log(log))
+        print(formatter.format_log(log, theme=self.theme))
         if config.get_key("write-file") == True:
             self._write_in_file(log)
 

@@ -16,11 +16,17 @@ def format_log(
     message = content["colors"]["MESSAGE"]
 
     template = content["format"]["template"]
-    template = template.replace("{level}", (level_color + record.loglevel + neutral))
     template = template.replace(
-        "{timestamp}", (time + datetime.now().strftime("%H-%M-%S") + neutral)
+        "{level}", (level_color + record.loglevel + "\u001b[0m" + neutral)
     )
-    template = template.replace("{message}", (message + record.message + neutral))
+    template = template.replace(
+        "{timestamp}",
+        (time + datetime.now().strftime("%H-%M-%S") + "\u001b[0m" + neutral),
+    )
+    template = template.replace(
+        "{message}", (message + record.message + "\u001b[0m" + neutral)
+    )
+    template += "\u001b[0m"
 
     return template
 
@@ -31,6 +37,9 @@ def read_theme(theme: str):
 
     theme_path = (local_path / "themes" / (theme + ".toml")).resolve()
 
-    with open(theme_path, "r", encoding="utf-8") as file:
-        content = tomlkit.load(file)
+    try:
+        with open(theme_path, "r", encoding="utf-8") as file:
+            content = tomlkit.load(file)
+    except FileNotFoundError:
+        raise ValueError("Theme not found: " + str(theme_path))
     return content

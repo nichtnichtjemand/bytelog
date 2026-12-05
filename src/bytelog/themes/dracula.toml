@@ -1,0 +1,15 @@
+[theme]
+name = "dracula"
+description = "Dracula-inspired theme with solid level badges."
+
+[colors]
+INFO = "\u001b[44;97m"
+DEBUG = "\u001b[45;97m"
+ERROR = "\u001b[41;97m"
+WARNING = "\u001b[43;30m"
+TIME = "\u001b[90m"
+NEUTRAL = "\u001b[95m"
+MESSAGE = "\u001b[97m"
+
+[format]
+template = "{timestamp}  {level}  » {message}"
