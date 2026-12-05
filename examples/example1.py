@@ -2,9 +2,19 @@ import bytelog
 
 logger = bytelog.Logger("testlogger")
 
-logger.info("This is an info log")
 logger.debug("This is a debug log")
+logger.info("This is an info log")
+logger.warning("This is a warning log")
 logger.error("This is an error log")
 
-print(f"Logger name: {logger.name}")
+logger.info(f"Logger loglevel: {logger.loglevel}")
+logger.info("Changing loglevel to INFO")
+
+logger.loglevel = "INFO"
+
+logger.debug("This is a debug log")
+logger.info("This is an info log")
+logger.warning("This is a warning log")
+logger.error("This is an error log")
+
 print(f"Logger loglevel: {logger.loglevel}")
