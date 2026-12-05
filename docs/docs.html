@@ -28,7 +28,9 @@
 
             <h4>Create a logger</h4>
 
-            <pre><code class="code-box">import bytelog as bl<br>logger = bl.Logger("My logger", "INFO")<br>if True == False:<br>    logger.error("An error occurred!")</code></pre>
+            <pre><code class="code-box">import bytelog as bl<br>logger = bl.Logger("My logger", "INFO")<br>if True == False:<br>    logger.error("An error occurred!")<br>logger.info("This got executed after the if-statement.")</code></pre>
+            <pre><code class="output-box">[INFO] This got executed after the if-statement.</code></pre>
+
         </section>
     </main>
 

@@ -83,18 +83,38 @@ main {
     margin-bottom: 1.5rem;
 }
 
-.code-box {
-    display: inline-block;
-    background-color: var(--frosted-blue-2);
-    border: 1px solid var(--sky-aqua);
-    border-radius: 6px;
-    padding: 0.5rem 1.25rem;
-    margin-bottom: 1.5rem;
+.code-box,
+.install-box,
+.output-box {
     display: block;
     width: fit-content;
+    margin-bottom: 1.5rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 6px;
+    font-family: monospace;
+}
+
+.code-box {
+    background-color: var(--frosted-blue-2);
+    border: 1px solid var(--sky-aqua);
+    border-left: 4px solid var(--sky-aqua);
+}
+
+.install-box {
     margin-left: auto;
     margin-right: auto;
+    background-color: var(--frosted-blue-2);
+    color: #f8fafc;
+    border: 1px solid #38bdf8;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
+
+.output-box {
+    background-color: #a8a8a8;
+    color: #707c8e;
+    border: 1px dashed #94a3b8;
+}
+
 
 code {
     font-family: Consolas, Monaco, 'Courier New', monospace;
