@@ -14,7 +14,7 @@
         <div class="nav-links">
             <a href="install.html">How to install</a>
             <a href="docs.html">Documentation</a>
-            <a href="https://github.com/nichtnichtjemand/bytelog" class="btn btn-sm">Source Code</a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Source Code</a>
         </div>
     </nav>
 
@@ -24,19 +24,47 @@
         </section>
 
         <section class="examples">
-            <h3>Examples</h3>
+            <h3>Example</h3>
 
-            <h4>Create a logger</h4>
+            <pre><code class="code-box">import bytelog as bl
 
-            <pre><code class="code-box">import bytelog as bl<br>logger = bl.Logger("My logger", "INFO")<br>if True == False:<br>    logger.error("An error occurred!")<br>logger.info("This got executed after the if-statement.")</code></pre>
+logger = bl.Logger("My logger", "INFO")
+
+if True == False:
+    logger.error("An error occurred!")
+
+logger.info("This got executed after the if-statement.")</code></pre>
+
             <pre><code class="output-box">[INFO] This got executed after the if-statement.</code></pre>
 
+            <h3>Syntax</h3>
+
+            <pre><code class="code-box">class Logger(
+    name: str,
+    loglevel: str = "DEBUG",
+    config_path: str | Path = cwd,
+    config_file_name: str | Path = "pyproject.toml",
+    log_to_file: bool = False
+)</code></pre>
+
+            <ul>
+                <li><strong>name:</strong> The name of the logger instance.</li>
+                <li><strong>loglevel:</strong> At which loglevel it starts to print logs to console (<code>DEBUG</code>,
+                    <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>).</li>
+                <li><strong>config_path:</strong> The path of your working directory, standard is the <code>cwd</code>.
+                </li>
+                <li><strong>config_file_name:</strong> The file name in which config data gets written in, standard is
+                    <code>pyproject.toml</code>.</li>
+                <li><strong>log_to_file:</strong> Bool whether it writes logs in <code>log.txt</code> at
+                    <code>config_path</code>.</li>
+            </ul>
         </section>
     </main>
 
     <footer>
         <p>© 2026 Bytelog</p>
-        <p>Made with ❤️ by nichtnichtjemand</p>
+        <p>Made with ❤️ by <a href="https://github.com" target="_blank" rel="noopener noreferrer">nichtnichtjemand</a>
+        </p>
     </footer>
 </body>
 
