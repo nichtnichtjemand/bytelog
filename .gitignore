@@ -8,3 +8,7 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Example files
+logs.txt
+testconfig.toml
