@@ -1,4 +1,9 @@
-from . import formatter, records
+from pathlib import Path
+from typing import Any
+
+from . import config, formatter, records
+
+loglevels = {"DEBUG": 10, "INFO": 20, "WARNING": 30, "ERROR": 40}
 
 
 class Logger:
@@ -14,8 +19,8 @@ class Logger:
         log = records.LogRecord("log", "INFO", message)
         self._log(log)
 
-    def warn(self, message: str):
-        log = records.LogRecord("log", "WARN", message)
+    def warning(self, message: str):
+        log = records.LogRecord("log", "WARNING", message)
         self._log(log)
 
     def error(self, message: str):
@@ -23,4 +28,29 @@ class Logger:
         self._log(log)
 
     def _log(self, log: records.LogRecord):
+        loglevel = loglevels[self.loglevel]
+        if loglevels[log.loglevel] < loglevel:
+            return
         print(formatter.format_log(log))
+        if config.get_key("write-file") == True:
+            self._write_in_file(log)
+
+    def _write_in_file(self, log: records.LogRecord):
+        path = config.cwd / config.get_key("logging-file-path")
+        with open(file=path, mode="a", encoding="utf-8") as file:
+            file.write(formatter.format_log(log))
+
+    def set_config_file(
+        self, path: str | Path | None = None, filename: str | Path | None = None
+    ):
+        if path != None and filename != None:
+            config.set_path(path_value=path, config_file_name=filename)
+        elif path != None and filename == None:
+            config.set_path(path_value=path)
+        elif path == None and filename != None:
+            config.set_path(config_file_name=filename)
+        else:
+            raise ValueError("Neither path nor filename given")
+
+    def set_key(self, name: str, value: Any):
+        config.set_key(name, value)

@@ -1,6 +1,8 @@
 import bytelog
 
 logger = bytelog.Logger("testlogger")
+logger.set_config_file(filename="testconfig.toml")
+logger.set_key("write-file", True)
 
 logger.debug("This is a debug log")
 logger.info("This is an info log")
