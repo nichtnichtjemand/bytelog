@@ -1,0 +1,15 @@
+[theme]
+name = "main"
+description = "The standard theme of Bytelog."
+
+[colors]
+INFO = "\u001b[0m"
+DEBUG = "\u001b[94m"
+ERROR = "\u001b[91m"
+WARNING = "\u001b[93m"
+TIME = "\u001b[2m"
+NEUTRAL = "\u001b[0m"
+MESSAGE = "\u001b[0m"
+
+[format]
+template = "[{level}] {timestamp} {message}"
