@@ -7,9 +7,18 @@ loglevels = {"DEBUG": 10, "INFO": 20, "WARNING": 30, "ERROR": 40}
 
 
 class Logger:
-    def __init__(self, name: str, loglevel: str = "DEBUG"):
+    def __init__(
+        self,
+        name: str,
+        loglevel: str = "DEBUG",
+        config_path: str | Path = config.cwd,
+        config_file_name: str | Path = "pyproject.toml",
+        log_to_file: bool = False,
+    ):
         self.name = name
         self.loglevel = loglevel
+        config.set_path(config_path, config_file_name)
+        config.set_key("write-file", log_to_file)
 
     def debug(self, message: str):
         log = records.LogRecord("log", "DEBUG", message)
