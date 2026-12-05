@@ -1,4 +1,5 @@
 from datetime import datetime
+from functools import cache
 from pathlib import Path
 
 import tomlkit
@@ -14,23 +15,33 @@ def format_log(
     neutral = content["colors"]["NEUTRAL"]
     time = content["colors"]["TIME"]
     message = content["colors"]["MESSAGE"]
+    reset = "\u001b[0m"
+    try:
+        time_format = content["format"]["time_format"]
+    except KeyError:
+        time_format = "%H-%M-%S"
+
+    if not use_colors:
+        level_color, neutral, time, message, reset = "", "", "", "", ""
 
     template = content["format"]["template"]
+
     template = template.replace(
-        "{level}", (level_color + record.loglevel + "\u001b[0m" + neutral)
+        "{level}", (level_color + record.loglevel + reset + neutral)
     )
     template = template.replace(
         "{timestamp}",
-        (time + datetime.now().strftime("%H-%M-%S") + "\u001b[0m" + neutral),
+        (time + datetime.now().strftime(time_format) + reset + neutral),
     )
     template = template.replace(
-        "{message}", (message + record.message + "\u001b[0m" + neutral)
+        "{message}", (message + record.message + reset + neutral)
     )
-    template += "\u001b[0m"
+    template += reset
 
     return template
 
 
+@cache
 def read_theme(theme: str):
 
     local_path = Path(__file__).resolve().parent
