@@ -33,7 +33,16 @@ def format_log(
         time_format = "%H:%M:%S"
 
     if not use_colors:
-        level_color, neutral, time, message, reset = "", "", "", "", ""
+        (
+            level_color,
+            neutral,
+            time,
+            message,
+            reset,
+            file_color,
+            line_color,
+            function_color,
+        ) = "", "", "", "", "", "", "", ""
 
     template = content["format"]["template"]
 
