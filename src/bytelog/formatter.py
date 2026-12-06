@@ -129,9 +129,7 @@ def _get_theme(theme: str):
             print(f"Bytelog: Warning: Theme {theme} is unknown, fallback to 'main'")
         except ValueError:
             content = DEFAULT_THEME
-            print(
-                "Bytelog: Error: It seems like the library got corrupted. Theme main is unknown, fallback to DEFAULT_THEME"
-            )
+            print("Bytelog: Error: Theme main not found, fallback to DEFAULT_THEME")
 
     raw_colors = content.get("colors", {})
     raw_format = content.get("format", {})
