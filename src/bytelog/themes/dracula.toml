@@ -12,4 +12,4 @@ NEUTRAL = "\u001b[95m"
 MESSAGE = "\u001b[97m"
 
 [format]
-template = "{timestamp}  {level}  » {message}"
+template = "{timestamp} [{level}] {file}:{line} » {message}"

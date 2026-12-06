@@ -1,3 +1,5 @@
+import os
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -42,15 +44,19 @@ class Logger:
         loglevel = loglevels[self.loglevel]
         if loglevels[log.loglevel] < loglevel:
             return
-        print(formatter.format_log(log, theme=self.theme))
+
+        caller = self._find_caller()
+        print(formatter.format_log(log, theme=self.theme, caller=caller))
         if config.get_key("write-file") == True:
             self._write_in_file(log)
 
     def _write_in_file(self, log: records.LogRecord):
         path = config.cwd / config.get_key("logging-file-path")
+        caller = self._find_caller()
+
         with open(file=path, mode="a", encoding="utf-8") as file:
             file.write(
-                f"{formatter.format_log(log, use_colors=False, theme=self.theme)}\n"
+                f"{formatter.format_log(log, use_colors=False, theme=self.theme, caller=caller)}\n"
             )
 
     def set_config_file(
@@ -67,3 +73,19 @@ class Logger:
 
     def set_key(self, name: str, value: Any):
         config.set_key(name, value)
+
+    def _find_caller(self) -> tuple[str, str, str]:
+        frame = sys._getframe(1)
+        current_file = os.path.normcase(os.path.abspath(__file__))
+        while frame:
+            frame_file = os.path.normcase(os.path.abspath(frame.f_code.co_filename))
+
+            if frame_file != current_file:
+                filename = os.path.basename(frame.f_code.co_filename)
+                lineno = str(frame.f_lineno)
+                func_name = frame.f_code.co_name
+                return (filename, lineno, func_name)
+
+            frame = frame.f_back
+
+        return ("unknown", "0", "unknown")

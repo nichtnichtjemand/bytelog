@@ -8,7 +8,10 @@ from . import config, records
 
 
 def format_log(
-    record: records.LogRecord, use_colors: bool = True, theme: str = "main"
+    record: records.LogRecord,
+    use_colors: bool = True,
+    theme: str = "main",
+    caller: tuple[str, str, str] | None = None,
 ) -> str:
     content = read_theme(theme)
     level_color = content["colors"][record.loglevel]
@@ -16,6 +19,14 @@ def format_log(
     time = content["colors"]["TIME"]
     message = content["colors"]["MESSAGE"]
     reset = "\u001b[0m"
+
+    file = caller[0] if caller else ""
+    line = caller[1] if caller else ""
+    function = caller[2] if caller else ""
+    file_color = content.get("file", {}).get(record.loglevel, neutral)
+    line_color = content.get("line", {}).get(record.loglevel, neutral)
+    function_color = content.get("function", {}).get(record.loglevel, neutral)
+
     try:
         time_format = content["format"]["time_format"]
     except KeyError:
@@ -32,6 +43,18 @@ def format_log(
     template = template.replace(
         "{timestamp}",
         (time + datetime.now().strftime(time_format) + reset + neutral),
+    )
+    template = template.replace(
+        "{file}",
+        (file_color + file + reset + neutral),
+    )
+    template = template.replace(
+        "{line}",
+        (line_color + line + reset + neutral),
+    )
+    template = template.replace(
+        "{function}",
+        (function_color + function + reset + neutral),
     )
     template = template.replace(
         "{message}", (message + record.message + reset + neutral)
