@@ -1,76 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bytelog | Documentation</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Bytelog | Documentation</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
 
-<body>
-    <nav class="navbar">
-        <a href="index.html" class="logo">Bytelog</a>
-        <div class="nav-links">
-            <a href="install.html">How to install</a>
-            <a href="docs.html">Documentation</a>
-            <a href="https://github.com/nichtnichtjemand/bytelog" target="_blank" rel="noopener noreferrer"
-                class="btn btn-sm">Source Code</a>
-        </div>
-    </nav>
+    <body>
+        <nav class="navbar">
+            <a href="index.html" class="logo">Bytelog</a>
+            <div class="nav-links">
+                <a href="install.html">How to install</a>
+                <a href="docs.html">Documentation</a>
+                <a href="https://github.com/nichtnichtjemand/bytelog"
+                    target="_blank" rel="noopener noreferrer"
+                    class="btn btn-sm">Source Code</a>
+            </div>
+        </nav>
 
-    <main>
-        <section class="hero">
-            <h1>Documentation</h1>
-        </section>
+        <main>
+            <section class="hero">
+                <h1>Documentation</h1>
+                <p>A lightweight Python logging library.</p>
+            </section>
 
-        <section class="examples">
-            <h3>Example</h3>
+            <section class="examples">
+                <h3>Basic Usage</h3>
 
-            <pre><code class="code-box">import bytelog as bl
+                <pre><code class="code-box">import bytelog as bl
 
-logger = bl.Logger("My logger", "INFO")
+# Create a logger instance
+logger = bl.Logger(
+    name="examplelogger",
+    loglevel="INFO",
+    config_path="path/to/your/project",
+    config_file_name="exampleconfig.toml",
+    log_to_file=True,
+    theme="main",
+)
 
-if True == False:
-    logger.error("An error occurred!")
+# Example log messages
+logger.info("Logger initialized successfully.")
+logger.warning("This is a warning message.")</code></pre>
 
-logger.info("This got executed after the if-statement.")</code></pre>
+                <pre><code class="output-box">[INFO] 16-02-06 Logger initialized successfully.
+[<span style="color: #b8b536;">Warning</span>] 16-02-06 This is a warning message.</code></pre>
 
-            <pre><code class="output-box">[INFO] This got executed after the if-statement.</code></pre>
+                <h3>Syntax</h3>
 
-            <h3>Syntax</h3>
-
-            <pre><code class="code-box">class Logger(
+                <pre><code class="code-box">class Logger(
     name: str,
     loglevel: str = "DEBUG",
     config_path: str | Path = cwd,
     config_file_name: str | Path = "pyproject.toml",
-    log_to_file: bool = False
+    log_to_file: bool = False,
+    theme: str = "main"
 )</code></pre>
 
-            <ul>
-                <li><strong>name:</strong> The name of the logger instance.</li>
-                <li><strong>loglevel:</strong> At which loglevel it starts to print logs to console (<code>DEBUG</code>,
-                    <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>).
-                </li>
-                <li><strong>config_path:</strong> The path of your working directory, standard is the <code>cwd</code>.
-                </li>
-                <li><strong>config_file_name:</strong> The file name in which config data gets written in, standard is
-                    <code>pyproject.toml</code>.
-                </li>
-                <li><strong>log_to_file:</strong> Bool whether it writes logs in <code>log.txt</code> at
-                    <code>config_path</code>.
-                </li>
-            </ul>
-        </section>
-    </main>
+                <ul>
+                    <li><strong>name:</strong> The name of the logger instance
+                        (<code>str</code>).</li>
+                    <li><strong>loglevel:</strong> Minimum level to log:
+                        <code>DEBUG</code>, <code>INFO</code>,
+                        <code>WARNING</code>, or <code>ERROR</code> (default:
+                        <code>"DEBUG"</code>).
+                    </li>
+                    <li><strong>config_path:</strong> Directory where logs and
+                        config files are read/created (default:
+                        current working directory).
+                    </li>
+                    <li><strong>config_file_name:</strong> Config filename
+                        relative to <code>config_path</code>; supports
+                        <code>pyproject.toml</code> (default:
+                        <code>"pyproject.toml"</code>).
+                    </li>
+                    <li><strong>log_to_file:</strong> Write logs to
+                        <code>logs.txt</code> (default: <code>False</code>).
+                    </li>
+                    <li><strong>theme:</strong> Name of the logging theme
+                        (default: <code>"main"</code>).</li>
+                </ul>
 
-    <footer>
-        <p>© 2026 Bytelog</p>
-        <p>Made with ❤️ by <a href="https://github.com/nichtnichtjemand/" target="_blank"
-                rel="noopener noreferrer">nichtnichtjemand</a>
-        </p>
-    </footer>
-</body>
+                <h3>Themes</h3>
+                <p>
+                    Bytelog supports custom themes and searches for them in
+                    <code>resources/themes</code>.
+                    Missing fields are filled automatically. The following
+                    themes are built-in without any setup:
+                </p>
+                <ul>
+                    <li><code>main</code></li>
+                    <li><code>cyberpunk</code></li>
+                    <li><code>dracula</code></li>
+                    <li><code>hacker</code></li>
+                    <li><code>highcontrast</code></li>
+                </ul>
+
+                <p>You can create your own themes using a TOML file. Here is an
+                    example:</p>
+
+                <pre><code class="code-box">[theme]
+name = "highcontrast"
+description = "High-contrast theme designed for critical environments."
+
+[colors]
+INFO = "\u001b[1;94m"
+DEBUG = "\u001b[36m"
+ERROR = "\u001b[41;97m"
+WARNING = "\u001b[43;30m"
+TIME = "\u001b[1;90m"
+NEUTRAL = "\u001b[1m"
+MESSAGE = "\u001b[97m"
+
+[format]
+template = "[{timestamp}] &lt;{level}&gt; {message}"
+time_format = "%Y-%m-%d %H:%M:%S.%f"</code></pre>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2026 Bytelog</p>
+            <p>Made with ❤️ by <a href="https://github.com/nichtnichtjemand/"
+                    target="_blank"
+                    rel="noopener noreferrer">nichtnichtjemand</a>
+            </p>
+        </footer>
+    </body>
 
 </html>
