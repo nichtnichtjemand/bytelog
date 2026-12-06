@@ -159,7 +159,7 @@ used_colors = {
 for color in used_colors:
     entered = ""
     while entered == "":
-        entered = input(f"What color should this have? '{color}' ")
+        entered = input(f"What color should this have? '{color}' ").lower()
         if entered in COLORS:
             used_colors[color] = entered
         else:
@@ -176,7 +176,7 @@ while not completed:
     if entered == "text":
         layout += input("Type what text should be added to the layout here: ")
     elif entered.startswith("delete"):
-        layout = layout[-int(entered[7:]) :]
+        layout = layout[: -int(entered[7:])]
     elif entered == "placeholder":
         layout += (
             "{"
@@ -191,7 +191,7 @@ while not completed:
 file = f"""
 [theme]
 name = "{name}"
-description = "{name}"
+description = "{description}"
 
 [colors]
 INFO = "{used_colors["INFO"]}"
@@ -205,4 +205,13 @@ MESSAGE = "{used_colors["MESSAGE"]}"
 [format]
 template = "{layout}"
 """
-print(file)
+
+safe_filename = "".join(c if c.isalnum() else "_" for c in name.lower()).strip("_")
+if not safe_filename:
+    safe_filename = "custom_theme"
+filename = f"{safe_filename}.toml"
+
+with open(filename, "w", encoding="utf-8") as f:
+    f.write(file.strip())
+
+print(f"\nTheme successfully saved under '{filename}'!")
