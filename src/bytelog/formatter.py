@@ -1,4 +1,3 @@
-from datetime import datetime
 from functools import cache
 from pathlib import Path
 
@@ -53,7 +52,7 @@ def format_log(
     )
     template = template.replace(
         "{timestamp}",
-        (time + datetime.now().strftime(time_format) + reset + neutral),
+        (time + record.timestamp.strftime(time_format) + reset + neutral),
     )
     template = template.replace(
         "{file}",
