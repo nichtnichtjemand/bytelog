@@ -12,3 +12,4 @@ wheels/
 # Example files
 logs.txt
 testconfig.toml
+resources/
