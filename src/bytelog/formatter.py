@@ -4,7 +4,7 @@ from pathlib import Path
 
 import tomlkit
 
-from . import records
+from . import config, records
 
 
 def format_log(
@@ -19,7 +19,7 @@ def format_log(
     try:
         time_format = content["format"]["time_format"]
     except KeyError:
-        time_format = "%H-%M-%S"
+        time_format = "%H:%M:%S"
 
     if not use_colors:
         level_color, neutral, time, message, reset = "", "", "", "", ""
@@ -45,12 +45,20 @@ def format_log(
 def read_theme(theme: str):
 
     local_path = Path(__file__).resolve().parent
+    project_path = config.cwd
 
     theme_path = (local_path / "themes" / (theme + ".toml")).resolve()
+    project_theme_path = (
+        project_path / "resources/themes" / (theme + ".toml")
+    ).resolve()
 
     try:
-        with open(theme_path, "r", encoding="utf-8") as file:
+        with open(project_theme_path, "r", encoding="utf-8") as file:
             content = tomlkit.load(file)
     except FileNotFoundError:
-        raise ValueError("Theme not found: " + str(theme_path))
+        try:
+            with open(theme_path, "r", encoding="utf-8") as file:
+                content = tomlkit.load(file)
+        except FileNotFoundError:
+            raise ValueError("Theme not found: " + theme)
     return content

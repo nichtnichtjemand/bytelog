@@ -4,7 +4,7 @@ logger = bytelog.Logger(
     "testlogger",
     config_file_name="testconfig.toml",
     log_to_file=True,
-    theme="highcontrast",
+    theme="dracula",
 )
 
 logger.debug("This is a debug log")
