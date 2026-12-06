@@ -13,3 +13,4 @@ MESSAGE = "\u001b[0m"
 
 [format]
 template = "[{level}] {timestamp} {message}"
+time_format = "%H-%M-%S"
