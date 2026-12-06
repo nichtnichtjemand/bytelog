@@ -63,5 +63,12 @@ def get_key(key: str) -> Any:
 def set_key(key: str, value: Any):
     config = get_full_config()
 
+    if "tool" not in config:
+        config.add("tool", tomlkit.table())
+
+    if "bytelog" not in config["tool"]:
+        config["tool"].add("bytelog", tomlkit.table())
+
     config["tool"]["bytelog"][key] = value
+
     write_config(config)
