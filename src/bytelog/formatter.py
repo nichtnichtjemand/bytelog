@@ -13,7 +13,7 @@ def format_log(
     theme: str = "main",
     caller: tuple[str, str, str] | None = None,
 ) -> str:
-    content = read_theme(theme)
+    content = _get_theme(theme)
     level_color = content["colors"][record.loglevel]
     neutral = content["colors"]["NEUTRAL"]
     time = content["colors"]["TIME"]
@@ -44,7 +44,9 @@ def format_log(
             function_color,
         ) = "", "", "", "", "", "", "", ""
 
-    template = content["format"]["template"]
+    template = content.get("format", {}).get(
+        "template", "{timestamp} [{level}] {file}:{line} » {message}"
+    )
 
     template = template.replace(
         "{level}", (level_color + record.loglevel + reset + neutral)
@@ -74,7 +76,7 @@ def format_log(
 
 
 @cache
-def read_theme(theme: str):
+def _read_theme(theme: str):
 
     local_path = Path(__file__).resolve().parent
     project_path = config.cwd
@@ -94,3 +96,60 @@ def read_theme(theme: str):
         except FileNotFoundError:
             raise ValueError("Theme not found: " + theme)
     return content
+
+
+DEFAULT_THEME = {
+    "theme": {
+        "name": "default",
+        "description": "Fallback theme",
+    },
+    "colors": {
+        "INFO": "\u001b[44;97m",
+        "DEBUG": "\u001b[45;97m",
+        "ERROR": "\u001b[41;97m",
+        "WARNING": "\u001b[43;30m",
+        "TIME": "\u001b[90m",
+        "NEUTRAL": "\u001b[0m",
+        "MESSAGE": "\u001b[97m",
+    },
+    "format": {
+        "template": "{timestamp} [{level}] {file}:{line} » {message}",
+        "time_format": "%H-%M-%S",
+    },
+}
+
+
+@cache
+def _get_theme(theme: str):
+    try:
+        content = _read_theme(theme) or {}
+    except ValueError:
+        content = _read_theme("main")
+        print(f"Bytelog: Warning: Theme {theme} is unknown, fallback to 'main'")
+    raw_colors = content.get("colors", {})
+    raw_format = content.get("format", {})
+
+    NEUTRAL = raw_colors.get("NEUTRAL") or DEFAULT_THEME["colors"]["NEUTRAL"]
+    RESET = "\u001b[0m"
+
+    colors = {
+        "INFO": raw_colors.get("INFO") or DEFAULT_THEME["colors"]["INFO"],
+        "DEBUG": raw_colors.get("DEBUG") or DEFAULT_THEME["colors"]["DEBUG"],
+        "ERROR": raw_colors.get("ERROR") or DEFAULT_THEME["colors"]["ERROR"],
+        "WARNING": raw_colors.get("WARNING") or DEFAULT_THEME["colors"]["WARNING"],
+        "TIME": raw_colors.get("TIME") or NEUTRAL,
+        "MESSAGE": raw_colors.get("MESSAGE") or NEUTRAL,
+        "NEUTRAL": NEUTRAL,
+        "FILE": raw_colors.get("FILE") or NEUTRAL,
+        "LINE": raw_colors.get("LINE") or NEUTRAL,
+        "FUNCTION": raw_colors.get("FUNCTION") or NEUTRAL,
+        "RESET": RESET,
+    }
+
+    template = raw_format.get("template") or DEFAULT_THEME["format"]["template"]
+    time_format = (
+        raw_format.get("time_format") or DEFAULT_THEME["format"]["time_format"]
+    )
+    format = {"template": template, "time_format": time_format}
+
+    return {"colors": colors, "format": format}
