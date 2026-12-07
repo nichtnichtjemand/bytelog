@@ -51,3 +51,10 @@ MESSAGE = "\u001b[97m"
 template = "[{timestamp}] <{level}> {message}"
 time_format = "%Y-%m-%d %H:%M:%S.%f"
 ```
+There is a theme generator in docs/!
+
+## Why I made this
+I made this project because I always wanted to have an own python library, that is also downloadable with pip with pypi. So I chose a logging library, I'm sure I'll use it for myself somewhen when it isn't too full with bugs!
+
+## Contributing
+Feel free to create issues or PRs! I'm happy for every contribution, it doesn't matter what.
