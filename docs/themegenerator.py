@@ -161,7 +161,7 @@ for color in used_colors:
     while entered == "":
         entered = input(f"What color should this have? '{color}' ").lower()
         if entered in COLORS:
-            used_colors[color] = entered
+            used_colors[color] = COLORS[entered]
         else:
             print("Color not found, try another one.")
             entered = ""
