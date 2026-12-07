@@ -1,6 +1,6 @@
 [project]
 name = "bytelog"
-version = "1.0.0rc1"
+version = "1.0.0"
 description = "A lightweight logging library."
 readme = "README.md"
 authors = [
